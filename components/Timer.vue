@@ -1,5 +1,5 @@
 <template>
-  <div class="relative flex items-center justify-center min-h-screen">
+  <div class="relative flex items-center justify-center min-h-screen font-Montserrat">
     <div class="absolute top-10 justify-center text-3xl lg:text-[150px] font-bold">
       Ebotse parkrun
     </div>
