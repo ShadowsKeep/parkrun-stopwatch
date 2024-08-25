@@ -10,13 +10,13 @@
     "postinstall": "nuxt prepare"
   },
   "dependencies": {
+    "@nuxt/fonts": "^0.7.2",
     "@nuxt/ui": "^2.18.4",
-    "@nuxthub/core": "^0.7.4",
+    "@nuxtjs/google-fonts": "^3.2.0",
     "@nuxtjs/tailwindcss": "^6.12.1",
-    "@pinia/nuxt": "^0.5.4",
-    "@prisma/nuxt": "^0.0.35",
+    "date-fns": "^3.6.0",
     "nuxt": "^3.13.0",
-    "pinia": "^2.2.2",
+    "v-calendar": "^3.1.2",
     "vue": "latest"
   },
   "packageManager": "yarn@4.4.0+sha512.91d93b445d9284e7ed52931369bc89a663414e5582d00eea45c67ddc459a2582919eece27c412d6ffd1bd0793ff35399381cb229326b961798ce4f4cc60ddfdb",

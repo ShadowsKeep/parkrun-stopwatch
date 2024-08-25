@@ -2,7 +2,8 @@
 export default defineNuxtConfig({
   compatibilityDate: "2024-04-03",
   devtools: { enabled: true },
-  modules: ["@nuxt/ui", "@prisma/nuxt", "@nuxthub/core", "@pinia/nuxt"],
+  css: ["~/assets/css/main.css"],
+  modules: ["@nuxt/ui", "@nuxtjs/google-fonts", "@nuxt/fonts"],
   colorMode: {
     preference: "system",
   },
