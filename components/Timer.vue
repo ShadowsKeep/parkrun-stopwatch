@@ -1,7 +1,7 @@
 <template>
   <div class="relative flex items-center justify-center min-h-screen font-Montserrat">
     <div class="absolute top-10 justify-center text-3xl font-bold">
-      Ebotsie parkrun
+      Ebotse parkrun
     </div>
     <div class="absolute bottom-4 right-4">
       <button @click="resetTimer" class="px-4 py-2 bg-red-500 text-2xl w-[15vw] h-[10vh] rounded">Reset</button>
