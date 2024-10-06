@@ -1,5 +1,8 @@
 <template>
-  <div class="relative flex items-center justify-center min-h-screen">
+  <div class="relative flex items-center justify-center min-h-screen font-Montserrat">
+    <div class="absolute top-10 justify-center text-3xl font-bold">
+      {{ timerStore.event }}
+    </div>
     <div class="absolute bottom-4 left-4">
       <button @click="timerStore.toggleTimer" class="px-4 py-2 bg-blue-500 text-3xl w-[15vw] h-[10vh] rounded">
         {{ timerStore.isRunning ? 'Stop' : 'Start' }}
