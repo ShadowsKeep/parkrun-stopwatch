@@ -1,7 +1,7 @@
 <template>
   <div class="flex flex-col w-full h-[100vh] justify-center items-center space-y-7">
     <div class="text-4xl">All Events</div>
-    <UTable :columns="columns" :rows="eventStore.events" class="w-[50vw] h-[50vh]" @row-click="handleRowClick">
+    <UTable :columns="columns" :rows="formattedEvents" class="w-[50vw] h-[50vh]" @row-click="handleRowClick">
       <template #actions-data="{ row }">
         <UDropdown :items="items(row)">
           <UButton color="gray" variant="ghost" icon="i-heroicons-ellipsis-horizontal-20-solid" />
@@ -12,6 +12,10 @@
 </template>
 
 <script setup lang="ts">
+import { formatDate } from '~/server/utils/dateFormatter';
+
+const router = useRouter();
+
 const columns = [
   { key: 'id', label: 'ID' },
   { key: 'name', label: 'Event Name' },
@@ -29,8 +33,16 @@ onMounted(() => {
   eventStore.fetchEvents();
 });
 
+// Format events for the table, including formatting the createdAt date
+const formattedEvents = computed(() => {
+  return eventStore.events.map(event => ({
+    ...event,
+    createdAt: formatDate(event.createdAt), // Format the createdAt date
+  }));
+});
+
 // Define the actions for the dropdown
-const items = (row: { id: any; }) => [
+const items = (row: { id: any; }) => [[
   {
     label: 'View Details',
     icon: 'i-heroicons-eye-20-solid',
@@ -46,16 +58,15 @@ const items = (row: { id: any; }) => [
     icon: 'i-heroicons-trash-20-solid',
     click: () => console.log('Delete', row.id),
   },
-];
+]];
 
 // Handle row click to navigate to event details
-const handleRowClick = (row) => {
-  // Navigate to event details page (assuming you have a router set up)
-  // You can use this.$router or a composable depending on your setup
-  console.log('Row clicked:', row.id); // Replace this with your routing logic
-};
+const handleRowClick = (row: { id: any; }) => {
+  // Navigate to event details page
+  router.push({ path: `/EventDetails/${row.id}` }); // Navigate to EventDetails page with event ID
+}
 </script>
 
 <style scoped>
-/* Add any styles here */
+/* Add any additional styles here */
 </style>

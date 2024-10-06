@@ -3,7 +3,10 @@
     <div class="text-4xl">Select Parkrun</div>
     <USelect v-model="event" :options="events" size="xl" @change="store.$patch({ event: event })"
       placeholder="select event" />
-    <UButton label="Pre-event" @click="$router.push('/counter')" />
+    <div class="flex flex-row gap-3">
+      <UButton label="Pre-event" @click="$router.push('/counter')" />
+      <UButton label="Past Events" @click="$router.push('/Events')" />
+    </div>
   </div>
 </template>
 

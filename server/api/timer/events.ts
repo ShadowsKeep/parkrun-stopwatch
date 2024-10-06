@@ -1,31 +1,43 @@
+import { defineEventHandler, getQuery } from "h3";
+import { eq } from "drizzle-orm";
+
+// Define the expected Event type
+interface Event {
+  id: number;
+  name: string;
+  startTime: string | null;
+  finishTime: string | null;
+  createdAt: Date;
+}
+
 export default defineEventHandler(async (event) => {
   try {
-    // Get the event ID from the request parameters (if provided)
-    const { id } = event.context.params;
+    const query = getQuery(event);
+    const id = query.id ? Number(query.id) : null;
 
     if (id) {
       // Fetch a specific event by ID
-      const eventDetails = await useDrizzle()
+      const eventDetails = (await useDrizzle()
         .select()
         .from(tables.events)
-        .where(tables.events.id.equals(id))
-        .get();
+        .where(eq(tables.events.id, id))
+        .get()) as Event | null;
 
-      // Log the fetched event details
-      console.log("Fetched event:", JSON.stringify(eventDetails, null, 2));
+      if (!eventDetails) {
+        return { error: "Event not found" };
+      }
 
-      // Return the event details or an empty object if not found
-      return eventDetails || {};
+      // Return the event details
+      return eventDetails;
     } else {
-      // Fetch all events from the database
-      const events = await useDrizzle().select().from(tables.events).all();
+      // Fetch all events if no ID is provided
+      const events = (await useDrizzle()
+        .select()
+        .from(tables.events)
+        .all()) as Event[];
 
-      // Log the number of fetched events and the events themselves
-      console.log("Number of fetched events:", events.length);
-      console.log("Fetched events:", JSON.stringify(events, null, 2));
-
-      // Ensure the result is an array
-      return Array.isArray(events) ? events : []; // Return an empty array if it's not an array
+      // Ensure we return an array
+      return Array.isArray(events) ? events : [];
     }
   } catch (error) {
     console.error("Error fetching events:", error);
